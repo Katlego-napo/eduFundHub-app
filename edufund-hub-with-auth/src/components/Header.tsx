@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, X, Moon, Sun, GraduationCap, Search } from "lucide-react";
+import { Menu, X, Moon, Sun, Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { STUDY_ASSISTANT_ENABLED } from "@/lib/features";
@@ -75,7 +75,6 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-  
           <span className="font-display text-lg font-semibold text-foreground">
             EduFund <span className="text-secondary">Hub</span>
           </span>
@@ -137,7 +136,7 @@ export default function Header() {
                 href="/dashboard"
                 className="hidden rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/5 sm:block"
               >
-                Dashboard
+                My Progress
               </Link>
               <button
                 onClick={handleLogout}
@@ -203,7 +202,7 @@ export default function Header() {
                     onClick={() => setMenuOpen(false)}
                     className="flex-1 rounded-full border border-border py-2 text-center text-sm font-medium text-primary"
                   >
-                    Dashboard
+                    My Progress
                   </Link>
                   <button
                     onClick={() => {
