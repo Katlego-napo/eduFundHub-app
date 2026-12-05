@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { markProgressSeen } from "@/components/ProgressBanner";
 import { LayoutDashboard, CheckCircle2, AlertTriangle, Settings } from "lucide-react";
 
 const ITEMS = [
@@ -14,6 +16,11 @@ const ITEMS = [
 // Left sidebar on desktop; a scrollable row of tabs on phones.
 export default function DashboardSidebar() {
   const pathname = usePathname();
+
+  // Opening the dashboard means they know where progress lives.
+  useEffect(() => {
+    markProgressSeen();
+  }, []);
 
   return (
     <nav aria-label="Dashboard" className="md:w-56 md:shrink-0">
