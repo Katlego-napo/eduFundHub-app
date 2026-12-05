@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import MathText from "@/components/MathText";
 import DiagramRenderer from "@/components/DiagramRenderer";
 import SubjectTopicBrowser from "@/components/SubjectTopicBrowser";
+import ProgressBanner from "@/components/ProgressBanner";
 import { markFreeQuizSampleUsed } from "@/lib/freeQuizSample";
 import type { Quiz } from "@/lib/types/quiz";
 import {
@@ -272,6 +273,7 @@ export default function QuizzesBrowser({
 
   return (
     <div>
+      {isSubscribed && Object.keys(attempted).length > 0 && <ProgressBanner />}
       {!isSubscribed && sampleUsed && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-secondary/30 bg-secondary/10 px-5 py-4">
           <p className="text-sm text-foreground">
